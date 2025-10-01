@@ -1,0 +1,59 @@
+﻿<Window x:Class="Reserva_Hoteles.DelClient"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Reserva_Hoteles"
+        mc:Ignorable="d"
+        Background="#7fa2ff"
+        ResizeMode="NoResize"
+        Title="Dar Baja Cliente" Height="276" Width="820">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2.5*"/>
+            <RowDefinition Height="2.5*"/>
+            <RowDefinition Height="2.5*"/>
+            <RowDefinition Height="2.5*"/>
+            <RowDefinition Height="2.5*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Vertical" Grid.Row="0" Grid.Column="0" Margin="18,2,-18,3">
+            <Label FontSize="13" Content="ID Cliente"/>
+            <TextBox x:Name="BookIdClient" FontSize="13" HorizontalAlignment="Left" Width="318" Height="20" TextChanged="BookIdClient_TextChanged" PreviewTextInput="OnlyNumber_PreviewTextInput" PreviewKeyDown="OnlyNumber_PreviewKeyDown"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" Grid.Row="1" Grid.Column="0" Margin="18,2,-18,3">
+            <Label FontSize="13" Content="Nombre Cliente"/>
+            <TextBox x:Name="BookNameClient" FontSize="13" HorizontalAlignment="Left" Width="318" Height="20" TextChanged="BookNameClient_TextChanged"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" Grid.Row="2" Grid.Column="0" Margin="18,2,-18,3">
+            <Label FontSize="13" Content="Apellido Cliente"/>
+            <TextBox x:Name="BookSurnameClient" FontSize="13" HorizontalAlignment="Left" Width="318" Height="20" TextChanged="BookSurnameClient_TextChanged"/>
+        </StackPanel>
+        <StackPanel Orientation="Vertical" Grid.Row="3" Grid.Column="0" Margin="18,2,-18,3">
+            <Label FontSize="13" Content="Email Cliente"/>
+            <TextBox x:Name="BookEmailClient" FontSize="13" HorizontalAlignment="Left"  Width="318" Height="20" TextChanged="BookEmailClient_TextChanged"/>
+        </StackPanel>
+        <DataGrid x:Name="dataGridSuggestedClient" SelectionUnit="FullRow" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" Grid.RowSpan="4"  Grid.Column="1" HorizontalAlignment="Center"  Width="400" SelectionChanged="dataGridSuggestedClient_SelectionChanged">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background" Value="White"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#f3a1ef"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Path=client_id}" Width="auto"/>
+                <DataGridTextColumn Header="Client Name" Binding="{Binding Path=client_name}" Width="*"/>
+                <DataGridTextColumn Header="Client Surname" Binding="{Binding Path=client_surname}" Width="*"/>
+                <DataGridTextColumn Header="Client Email" Binding="{Binding Path=client_email}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button Content="Dar Baja" Grid.Row="5" Grid.ColumnSpan="2" Margin="0,10,0,10" Width="300" Click="DelClient_Click"/>
+    </Grid>
+</Window>

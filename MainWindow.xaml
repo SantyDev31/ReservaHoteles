@@ -1,0 +1,98 @@
+﻿<Window x:Class="Reserva_Hoteles.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Reserva_Hoteles"
+        Title="Reservas" 
+        Height="450" Width="800"
+        ResizeMode="CanResize"
+        Background="#199148">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="8*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TabControl Background="#66282e" Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <TabItem Header="Clientes">
+                <Grid Background="#41bb71">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="0.625*"/>
+                        <RowDefinition Height="8.275*"/>
+                        <RowDefinition Height="1*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontSize="15" Text="Lista Clientes" HorizontalAlignment="Center" Grid.Row="0" Grid.RowSpan="2"/>
+                    <DataGrid x:Name="dataGridClients" Margin="30,20" Grid.Row="1" HorizontalAlignment="Center" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Path=client_id}" Width="auto"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Path=client_name}" Width="*"/>
+                            <DataGridTextColumn Header="Surname" Binding="{Binding Path=client_surname}" Width="*"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Path=client_email}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Button Content="Baja Cliente" HorizontalAlignment="Center" Margin="0,0,0,10" Width="300" Grid.Row="3" Click="DelClient_Click"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Habitaciones">
+                <Grid Background="#41bb71">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="0.625*"/>
+                        <RowDefinition Height="9.275*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock FontSize="15" Text="Lista Habitaciones" Grid.Row="0" HorizontalAlignment="Center"/>
+                    <DataGrid x:Name="dataGridRooms" Margin="30,20" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Path=room_id}" Width="auto"/>
+                            <DataGridTextColumn Header="Bed" Binding="{Binding Path=bed_name}" Width="*"/>
+                            <DataGridTextColumn Header="Category" Binding="{Binding Path=cat_name}" Width="*"/>
+                            <DataGridTextColumn Header="Piso" Binding="{Binding Path=room_floor}" Width="*"/>
+                            <DataGridTextColumn Header="Numero" Binding="{Binding Path=room_number}" Width="*"/>
+                            <DataGridTextColumn Header="Precio" Binding="{Binding Path=room_price}" Width="*"/>
+                            <DataGridTextColumn Header="Disponible" Binding="{Binding Path=room_isAvaible}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Reservas Activas">
+                <Grid Background="#41bb71" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="0.625*"/>
+                        <RowDefinition Height="6.531*"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="1.422*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Lista Reservas" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center"/>
+                    <DataGrid x:Name="dataGridActiveBookings" Margin="30,20" Grid.ColumnSpan="2" HorizontalAlignment="Center" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionChanged="dataGridBookings_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Path=book_id}" Width="auto"/>
+                            <DataGridTextColumn Header="Client Name" Binding="{Binding Path=client_name}" Width="*"/>
+                            <DataGridTextColumn Header="Room Number" Binding="{Binding Path=room_number}" Width="*"/>
+                            <DataGridTextColumn Header="Booking length" Binding="{Binding Path=book_length}" Width="auto"/>
+                            <DataGridTextColumn Header="Booking Price / €" Binding="{Binding Path=price}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Margin="5" Grid.Row="2" Grid.Column="0" Height="30" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Label FontSize="15" Content="Nombre"/>
+                        <TextBox x:Name="ClientName" HorizontalAlignment="Stretch" MinWidth="250" TextAlignment="Center" TextChanged="ClientName_TextChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="5" Grid.Row="2" Grid.Column="1" Height="30"  Orientation="Horizontal" HorizontalAlignment="Center"  VerticalAlignment="Top">
+                        <Label FontSize="15" Content="Numero Habitacion"/>
+                        <TextBox x:Name="RoomNumber" HorizontalAlignment="Stretch" MinWidth="50" TextAlignment="Center" PreviewTextInput="OnlyNumber_PreviewTextInput" TextChanged="RoomNumber_TextChanged"/>
+                    </StackPanel>
+                    <Button Content="Modificar" HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="0,0,0,5" Width="300" Height="Auto" Grid.Column="0" Grid.Row="3" Click="Modify_Click"/>
+                    <Button Content="Checkout" HorizontalAlignment="Center" VerticalAlignment="Stretch" Margin="0,0,0,5" Width="300" Height="Auto" Grid.Column="1" Grid.Row="3" Click="Checkout_Click"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <Button Grid.Row="1" Grid.Column="0" Width="Auto"  Margin="20,10" VerticalAlignment="Stretch" Content="Añadir cliente" Click="AddClient_Click"/>
+        <Button Grid.Row="1" Grid.Column="1" Width="Auto"  Margin="20,10" VerticalAlignment="Stretch" Content="Hacer Reserva" Click="DoReserve_Click"/>
+    </Grid>
+</Window>
